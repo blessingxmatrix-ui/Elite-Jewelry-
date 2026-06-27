@@ -1,0 +1,1493 @@
+```html
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maison Élite | Haute Joaillerie Parisienne</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cinzel for high-fashion headings, Montserrat for clean readability -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;500;600;700&family=Montserrat:wght@200;300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <!-- FontAwesome for refined high-fashion interface icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- GSAP (GreenSock Animation Platform) and ScrollTrigger for cinema-grade motion -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <!-- Three.js for interactive 3D digital jewelry craftsmanship -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        gold: {
+                            light: '#F3E5AB',
+                            DEFAULT: '#D4AF37', // Pure champagne gold
+                            dark: '#AA7C11',
+                            muted: '#9A7B56'
+                        },
+                        onyx: '#0D0D0D',
+                        obsidian: '#050505',
+                        pearl: '#FAF9F6'
+                    },
+                    fontFamily: {
+                        cinzelDeco: ['"Cinzel Decorative"', 'serif'],
+                        cinzel: ['"Cinzel"', 'serif'],
+                        playfair: ['"Playfair Display"', 'serif'],
+                        sans: ['"Montserrat"', 'sans-serif']
+                    },
+                    letterSpacing: {
+                        ultra: '0.25em',
+                        super: '0.4em'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Modern scrollbar suitable for a premium portal */
+        ::-webkit-scrollbar {
+            width: 5px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #050505;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D4AF37;
+            border-radius: 10px;
+        }
+        
+        /* Premium noise overlay for cinematic realism */
+        .noise-bg {
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3联%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.02'/%3E%3C/svg%3E");
+        }
+
+        /* Glassmorphism containers with high-fashion lighting gradients */
+        .glass-panel {
+            background: rgba(13, 13, 13, 0.65);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(212, 175, 55, 0.15);
+        }
+        .glass-panel-light {
+            background: rgba(250, 249, 246, 0.03);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .gold-border-gradient {
+            border-image: linear-gradient(to right, #D4AF37, #AA7C11, #050505) 1;
+        }
+
+        /* Ambient light follow styles */
+        .ambient-glow {
+            background: radial-gradient(circle 500px at var(--x, 50%) var(--y, 50%), rgba(212, 175, 55, 0.08), transparent 80%);
+            pointer-events: none;
+            transition: background 0.1s ease;
+        }
+
+        /* Custom luxurious cursor */
+        .custom-cursor {
+            width: 8px;
+            height: 8px;
+            background: #D4AF37;
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            transition: width 0.3s, height 0.3s, background-color 0.3s;
+        }
+        .custom-cursor-ring {
+            width: 40px;
+            height: 40px;
+            border: 1px solid rgba(212, 175, 55, 0.4);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9998;
+            transform: translate(-50%, -50%);
+            transition: transform 0.1s ease-out, width 0.3s, height 0.3s, border-color 0.3s;
+        }
+
+        /* Hover states for custom cursor */
+        .hovering-interactive .custom-cursor {
+            width: 16px;
+            height: 16px;
+            background: rgba(212, 175, 55, 0.2);
+        }
+        .hovering-interactive .custom-cursor-ring {
+            width: 60px;
+            height: 60px;
+            border-color: rgba(212, 175, 55, 1);
+            background: rgba(212, 175, 55, 0.05);
+        }
+
+        /* Shimmer animation for high-end gold branding */
+        @keyframes goldShimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+        .gold-shimmer-text {
+            background: linear-gradient(90deg, #9A7B56 25%, #FAF9F6 50%, #9A7B56 75%);
+            background-size: 200% auto;
+            color: transparent;
+            -webkit-background-clip: text;
+            background-clip: text;
+            animation: goldShimmer 10s infinite linear;
+        }
+
+        /* Clip path details */
+        .clip-slanted {
+            clip-path: polygon(0 0, 100% 0, 90% 100%, 0 100%);
+        }
+    </style>
+</head>
+<body class="bg-obsidian text-pearl font-sans overflow-x-hidden relative noise-bg select-none">
+
+    <div class="custom-cursor hidden md:block" id="customCursor"></div>
+    <div class="custom-cursor-ring hidden md:block" id="customCursorRing"></div>
+    <div class="fixed inset-0 ambient-glow z-10" id="ambientGlow"></div>
+
+    <div id="preloader" class="fixed inset-0 bg-obsidian z-[10000] flex flex-col justify-center items-center">
+        <div class="absolute inset-0 bg-gradient-to-b from-transparent to-black opacity-80"></div>
+        <div class="text-center z-10 space-y-8 px-4">
+            <!-- Luxury Monogram Logo -->
+            <div id="loader-logo-wrap" class="relative overflow-hidden mb-4">
+                <span class="font-cinzelDeco text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-bold text-gold tracking-widest block transform translate-y-full opacity-0" id="loader-logo">
+                    M <span class="text-pearl">É</span>
+                </span>
+            </div>
+            
+            <div class="h-[1px] w-24 sm:w-40 bg-gradient-to-r from-transparent via-gold to-transparent mx-auto overflow-hidden relative" id="loader-line-parent">
+                <div class="absolute inset-0 bg-white w-full h-full transform -translate-x-full" id="loader-line"></div>
+            </div>
+
+            <div class="space-y-2">
+                <p class="font-cinzel text-xs sm:text-sm tracking-[0.5em] text-gold uppercase opacity-0 transform translate-y-4" id="loader-subtitle">
+                    MAISON ÉLITE
+                </p>
+                <p class="font-playfair italic text-xs text-pearl/50 opacity-0 transform translate-y-4" id="loader-tagline">
+                    Haute Joaillerie Parisienne
+                </p>
+            </div>
+            
+            <!-- Deluxe progress indicator -->
+            <div class="text-xs tracking-widest text-gold/60 font-mono mt-8 opacity-0" id="loader-progress">00%</div>
+        </div>
+        
+        <!-- Elegant diagonal panels for exit transition -->
+        <div class="loader-panel absolute left-0 top-0 w-1/2 h-full bg-onyx border-r border-gold/10 transform origin-left"></div>
+        <div class="loader-panel absolute right-0 top-0 w-1/2 h-full bg-onyx border-l border-gold/10 transform origin-right"></div>
+    </div>
+
+    <header class="fixed top-0 left-0 w-full z-50 px-4 sm:px-8 lg:px-16 py-6 transition-all duration-500" id="mainHeader">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            
+            <!-- Elite Brand Mark -->
+            <a href="#home" class="flex flex-col items-start select-none cursor-pointer group" onclick="smoothNavigate(event, '#home')">
+                <span class="font-cinzelDeco text-lg sm:text-2xl font-bold tracking-widest text-pearl group-hover:text-gold transition-colors duration-500">
+                    MAISON ÉLITE
+                </span>
+                <span class="font-cinzel text-[7px] sm:text-[9px] tracking-[0.6em] text-gold group-hover:text-pearl transition-colors duration-500 uppercase">
+                    HAUTE JOAILLERIE
+                </span>
+            </a>
+
+            <!-- Floating Elegant Menu (Mid/Large Screens) -->
+            <nav class="hidden lg:flex items-center space-x-8 px-6 py-3 glass-panel rounded-full transition-all duration-500 border border-gold/20 shadow-xl shadow-black/40">
+                <a href="#home" onclick="smoothNavigate(event, '#home')" class="font-cinzel text-xs tracking-wider text-pearl hover:text-gold transition-colors duration-300">HOME</a>
+                <span class="text-gold/30 text-[8px]">•</span>
+                <a href="#collections" onclick="smoothNavigate(event, '#collections')" class="font-cinzel text-xs tracking-wider text-pearl hover:text-gold transition-colors duration-300">COLLECTIONS</a>
+                <span class="text-gold/30 text-[8px]">•</span>
+                <a href="#craftsmanship" onclick="smoothNavigate(event, '#craftsmanship')" class="font-cinzel text-xs tracking-wider text-pearl hover:text-gold transition-colors duration-300">CRAFTSMANSHIP</a>
+                <span class="text-gold/30 text-[8px]">•</span>
+                <a href="#masterpiece" onclick="smoothNavigate(event, '#masterpiece')" class="font-cinzel text-xs tracking-wider text-pearl hover:text-gold transition-colors duration-300">EXCLUSIVE PIECES</a>
+                <span class="text-gold/30 text-[8px]">•</span>
+                <a href="#experience" onclick="smoothNavigate(event, '#experience')" class="font-cinzel text-xs tracking-wider text-pearl hover:text-gold transition-colors duration-300">EXPERIENCE</a>
+                <span class="text-gold/30 text-[8px]">•</span>
+                <a href="#contact" onclick="smoothNavigate(event, '#contact')" class="font-cinzel text-xs tracking-wider text-pearl hover:text-gold transition-colors duration-300">CONTACT</a>
+            </nav>
+
+            <!-- CTA Callouts / Action -->
+            <div class="flex items-center space-x-4">
+                <a href="#contact" onclick="smoothNavigate(event, '#contact')" class="hidden sm:inline-block px-5 py-2.5 border border-gold/30 text-gold hover:border-pearl hover:text-pearl font-cinzel text-xs tracking-[0.2em] rounded-sm transition-all duration-500 hover:shadow-lg hover:shadow-gold/10">
+                    BESPOKE INQUIRY
+                </a>
+                
+                <!-- Premium Mobile Menu Trigger -->
+                <button id="mobileMenuTrigger" class="lg:hidden flex flex-col justify-between w-6 h-4 group focus:outline-none">
+                    <span class="w-full h-[1px] bg-gold group-hover:bg-pearl transition-all duration-300"></span>
+                    <span class="w-2/3 h-[1px] bg-gold group-hover:bg-pearl align-self-end transition-all duration-300 self-end"></span>
+                    <span class="w-full h-[1px] bg-gold group-hover:bg-pearl transition-all duration-300"></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div id="mobileMenu" class="fixed inset-0 bg-obsidian/95 backdrop-blur-2xl z-[99] hidden flex-col justify-center px-8 md:px-16 transition-opacity duration-500">
+        <button id="mobileMenuClose" class="absolute top-8 right-8 text-gold hover:text-pearl transition-colors duration-300 text-2xl">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+        <div class="flex flex-col space-y-8 font-cinzel text-2xl tracking-[0.25em]">
+            <a href="#home" onclick="closeMobileMenu(); smoothNavigate(event, '#home')" class="hover:text-gold transition-colors duration-300">HOME</a>
+            <a href="#collections" onclick="closeMobileMenu(); smoothNavigate(event, '#collections')" class="hover:text-gold transition-colors duration-300">COLLECTIONS</a>
+            <a href="#craftsmanship" onclick="closeMobileMenu(); smoothNavigate(event, '#craftsmanship')" class="hover:text-gold transition-colors duration-300">CRAFTSMANSHIP</a>
+            <a href="#masterpiece" onclick="closeMobileMenu(); smoothNavigate(event, '#masterpiece')" class="hover:text-gold transition-colors duration-300">EXCLUSIVE PIECES</a>
+            <a href="#experience" onclick="closeMobileMenu(); smoothNavigate(event, '#experience')" class="hover:text-gold transition-colors duration-300">EXPERIENCE</a>
+            <a href="#contact" onclick="closeMobileMenu(); smoothNavigate(event, '#contact')" class="hover:text-gold transition-colors duration-300">CONTACT</a>
+        </div>
+        <div class="mt-16 border-t border-gold/15 pt-8 space-y-4">
+            <p class="font-cinzel text-xs tracking-widest text-gold">MAISON ÉLITE, PLACE VENDÔME, PARIS</p>
+            <p class="font-sans text-xs text-pearl/50">Private Consultation Desk: +33 (0) 1 42 68 53 00</p>
+        </div>
+    </div>
+
+    <section id="home" class="relative min-h-screen w-full flex items-center justify-center pt-24 pb-12 overflow-hidden bg-black">
+        <!-- Luxury Atmospheric Particles Background Canvas -->
+        <canvas id="heroParticlesCanvas" class="absolute inset-0 pointer-events-none opacity-40 z-0"></canvas>
+        
+        <!-- Elegant subtle light leak radial gradient background -->
+        <div class="absolute top-1/4 left-1/4 w-[60vw] h-[60vw] bg-radial-gradient from-gold/5 via-transparent to-transparent opacity-60 rounded-full blur-[120px] pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto w-full px-4 sm:px-8 lg:px-16 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center relative z-20">
+            
+            <!-- Left Panel: Cinematic Luxury Typography -->
+            <div class="col-span-1 lg:col-span-6 space-y-8 text-center lg:text-left pt-12 lg:pt-0">
+                <div class="space-y-4">
+                    <p class="font-cinzel text-[10px] sm:text-xs md:text-sm tracking-[0.6em] text-gold uppercase animate-fade-in">
+                        CRÉATIONS DE PRESTIGE
+                    </p>
+                    <h1 class="font-cinzelDeco text-3xl sm:text-5xl md:text-6xl xl:text-7xl font-bold leading-tight select-none">
+                        L'Art de la<br class="hidden sm:inline"> 
+                        <span class="gold-shimmer-text block sm:inline">Haute Joaillerie</span>
+                    </h1>
+                </div>
+                
+                <p class="font-playfair italic text-pearl/70 text-base sm:text-lg md:text-xl max-w-xl mx-auto lg:mx-0 font-light leading-relaxed">
+                    “An elite lineage of French high jewelry, handcrafting spectacular statements of brilliance and rare aesthetic poetry for centuries.”
+                </p>
+
+                <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 sm:gap-6 pt-4">
+                    <a href="#collections" onclick="smoothNavigate(event, '#collections')" class="w-full sm:w-auto px-8 py-4 bg-gradient-to-r from-gold to-gold-dark hover:from-gold-light hover:to-gold text-black font-cinzel text-xs font-bold tracking-[0.25em] rounded-sm transition-all duration-500 shadow-xl shadow-gold/10 hover:shadow-gold/30 hover:scale-105 inline-flex justify-center items-center gap-2">
+                        EXPLORE COLLECTIONS <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                    </a>
+                    <a href="#experience" onclick="smoothNavigate(event, '#experience')" class="w-full sm:w-auto px-8 py-4 border border-pearl/20 hover:border-gold hover:text-gold text-pearl font-cinzel text-xs tracking-[0.25em] rounded-sm transition-all duration-500 inline-flex justify-center items-center gap-2">
+                        THE EXPERIENCE
+                    </a>
+                </div>
+
+                <!-- Scrolling Luxury Indicators -->
+                <div class="pt-8 sm:pt-16 hidden lg:flex items-center space-x-6 text-pearl/40">
+                    <div class="flex flex-col items-center">
+                        <span class="font-cinzel text-[8px] tracking-[0.4em] uppercase mb-2">SCROLL TO ASCEND</span>
+                        <div class="w-[1px] h-12 bg-gradient-to-b from-gold/50 to-transparent relative overflow-hidden">
+                            <div class="absolute top-0 left-0 w-full h-1/2 bg-pearl animate-bounce"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Panel: Floating 3D Diamond / Jewelry Render Context -->
+            <div class="col-span-1 lg:col-span-6 relative flex justify-center items-center h-[350px] sm:h-[450px] lg:h-[600px] w-full">
+                <!-- 3D WebGL Diamond Interactive Canvas -->
+                <div id="threeDiamondContainer" class="absolute inset-0 w-full h-full cursor-grab active:cursor-grabbing"></div>
+                
+                <!-- Floating Glass Card Details positioned artfully -->
+                <div class="absolute bottom-4 right-4 sm:right-12 glass-panel p-4 rounded-lg flex items-center space-x-4 max-w-[280px] pointer-events-none shadow-2xl border border-gold/15 backdrop-blur-md">
+                    <div class="w-10 h-10 rounded-full bg-gold/10 border border-gold/40 flex items-center justify-center text-gold text-xs">
+                        <i class="fa-regular fa-gem"></i>
+                    </div>
+                    <div>
+                        <p class="font-cinzel text-[10px] tracking-[0.2em] text-gold">MAISON ÉLITE I</p>
+                        <p class="font-sans text-[11px] text-pearl/80 leading-tight">The Orlov-Class Pure Brilliant Cut Diamond</p>
+                    </div>
+                </div>
+
+                <div class="absolute top-4 left-4 sm:left-12 glass-panel py-2 px-3 rounded-full text-[9px] tracking-[0.3em] font-cinzel text-pearl/60 border border-pearl/10 pointer-events-none flex items-center space-x-2">
+                    <span class="w-1.5 h-1.5 rounded-full bg-gold animate-ping"></span>
+                    <span>INTERACTIVE 3D DISPLAY</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="collections" class="relative py-24 lg:py-36 bg-obsidian overflow-hidden border-t border-gold/10">
+        <div class="absolute top-0 right-0 w-[40vw] h-[40vw] bg-radial-gradient from-gold/3 via-transparent to-transparent opacity-50 rounded-full blur-[100px] pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-8 lg:px-16">
+            
+            <!-- Section Header -->
+            <div class="text-center max-w-3xl mx-auto space-y-4 mb-20 md:mb-28">
+                <span class="font-cinzel text-xs tracking-[0.5em] text-gold uppercase">CURATED MAJESTY</span>
+                <h2 class="font-cinzelDeco text-2xl sm:text-4xl md:text-5xl font-bold">The Signature Collections</h2>
+                <div class="h-[1px] w-24 bg-gold mx-auto my-4"></div>
+                <p class="font-playfair italic text-pearl/60 text-base">“Each collection tells an ancestral story of light, power, and timeless sovereignty.”</p>
+            </div>
+
+            <!-- Collections Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
+                
+                <!-- Card 1: Diamond Collection -->
+                <div class="group relative overflow-hidden rounded-lg aspect-[4/3] sm:aspect-[16/10] bg-onyx border border-gold/10 hover:border-gold/40 transition-all duration-700 shadow-2xl">
+                    <!-- High-quality editorial placeholder representation -->
+                    <div class="absolute inset-0 bg-cover bg-center transform scale-100 group-hover:scale-105 transition-transform duration-1000 ease-out" 
+                         style="background-image: url('https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&q=80&w=1200');"></div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent"></div>
+                    
+                    <!-- Content Overlay -->
+                    <div class="absolute inset-0 p-8 sm:p-12 flex flex-col justify-end space-y-4">
+                        <span class="font-cinzel text-[10px] tracking-[0.4em] text-gold">LA BRILLANCE PARFAITE</span>
+                        <h3 class="font-cinzel text-2xl sm:text-3xl font-bold tracking-wider">The Diamond Collection</h3>
+                        <p class="font-sans text-xs sm:text-sm text-pearl/70 max-w-md opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition-all duration-500">
+                            Ultra-rare colorless stones of peerless scale, hand-selected to construct iconic architectural crowns, colliers and necklaces.
+                        </p>
+                        <div class="pt-2">
+                            <a href="#contact" onclick="smoothNavigate(event, '#contact')" class="inline-flex items-center space-x-2 font-cinzel text-xs tracking-[0.2em] text-gold hover:text-pearl transition-colors duration-300">
+                                <span>VIEW COUTURE CATALOGUE</span> <i class="fa-solid fa-arrow-right-long text-[10px]"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2: Royal Gold Collection -->
+                <div class="group relative overflow-hidden rounded-lg aspect-[4/3] sm:aspect-[16/10] bg-onyx border border-gold/10 hover:border-gold/40 transition-all duration-700 shadow-2xl">
+                    <div class="absolute inset-0 bg-cover bg-center transform scale-100 group-hover:scale-105 transition-transform duration-1000 ease-out" 
+                         style="background-image: url('https://images.unsplash.com/photo-1601121141461-9d6647bca1ed?auto=format&fit=crop&q=80&w=1200');"></div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent"></div>
+                    
+                    <!-- Content Overlay -->
+                    <div class="absolute inset-0 p-8 sm:p-12 flex flex-col justify-end space-y-4">
+                        <span class="font-cinzel text-[10px] tracking-[0.4em] text-gold">L'OR MAJESTUEUX</span>
+                        <h3 class="font-cinzel text-2xl sm:text-3xl font-bold tracking-wider">Royal Gold Collection</h3>
+                        <p class="font-sans text-xs sm:text-sm text-pearl/70 max-w-md opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition-all duration-500">
+                            Sovereign 18-karat gold crafted with intricate French engraving techniques, celebrating celestial patterns and radiant sunlight.
+                        </p>
+                        <div class="pt-2">
+                            <a href="#contact" onclick="smoothNavigate(event, '#contact')" class="inline-flex items-center space-x-2 font-cinzel text-xs tracking-[0.2em] text-gold hover:text-pearl transition-colors duration-300">
+                                <span>VIEW COUTURE CATALOGUE</span> <i class="fa-solid fa-arrow-right-long text-[10px]"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3: Noir Élite Collection -->
+                <div class="group relative overflow-hidden rounded-lg aspect-[4/3] sm:aspect-[16/10] bg-onyx border border-gold/10 hover:border-gold/40 transition-all duration-700 shadow-2xl">
+                    <div class="absolute inset-0 bg-cover bg-center transform scale-100 group-hover:scale-105 transition-transform duration-1000 ease-out" 
+                         style="background-image: url('https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&q=80&w=1200');"></div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent"></div>
+                    
+                    <!-- Content Overlay -->
+                    <div class="absolute inset-0 p-8 sm:p-12 flex flex-col justify-end space-y-4">
+                        <span class="font-cinzel text-[10px] tracking-[0.4em] text-gold">LE MYSTÈRE SOMBRE</span>
+                        <h3 class="font-cinzel text-2xl sm:text-3xl font-bold tracking-wider">Noir Élite Collection</h3>
+                        <p class="font-sans text-xs sm:text-sm text-pearl/70 max-w-md opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition-all duration-500">
+                            Precious black gold, dark diamonds, and midnight Tahitian pearls. High drama and modern majesty combined in flawless contrast.
+                        </p>
+                        <div class="pt-2">
+                            <a href="#contact" onclick="smoothNavigate(event, '#contact')" class="inline-flex items-center space-x-2 font-cinzel text-xs tracking-[0.2em] text-gold hover:text-pearl transition-colors duration-300">
+                                <span>VIEW COUTURE CATALOGUE</span> <i class="fa-solid fa-arrow-right-long text-[10px]"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 4: Platinum Prestige Collection -->
+                <div class="group relative overflow-hidden rounded-lg aspect-[4/3] sm:aspect-[16/10] bg-onyx border border-gold/10 hover:border-gold/40 transition-all duration-700 shadow-2xl">
+                    <div class="absolute inset-0 bg-cover bg-center transform scale-100 group-hover:scale-105 transition-transform duration-1000 ease-out" 
+                         style="background-image: url('https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&q=80&w=1200');"></div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent"></div>
+                    
+                    <!-- Content Overlay -->
+                    <div class="absolute inset-0 p-8 sm:p-12 flex flex-col justify-end space-y-4">
+                        <span class="font-cinzel text-[10px] tracking-[0.4em] text-gold">PLATINE SOUVERAIN</span>
+                        <h3 class="font-cinzel text-2xl sm:text-3xl font-bold tracking-wider">Platinum Prestige</h3>
+                        <p class="font-sans text-xs sm:text-sm text-pearl/70 max-w-md opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition-all duration-500">
+                            Pure, unalloyed platinum forged into fluid art, cradling the most brilliant diamonds with strength and weightless elegance.
+                        </p>
+                        <div class="pt-2">
+                            <a href="#contact" onclick="smoothNavigate(event, '#contact')" class="inline-flex items-center space-x-2 font-cinzel text-xs tracking-[0.2em] text-gold hover:text-pearl transition-colors duration-300">
+                                <span>VIEW COUTURE CATALOGUE</span> <i class="fa-solid fa-arrow-right-long text-[10px]"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <section id="masterpiece" class="relative py-24 lg:py-36 bg-black overflow-hidden border-t border-gold/10">
+        <!-- Radial atmospheric accent light -->
+        <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[50vw] h-[50vw] bg-gold/5 rounded-full blur-[140px] pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-8 lg:px-16">
+            
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="font-cinzel text-xs tracking-[0.5em] text-gold uppercase">L'ÉTOILE UNIQUE</span>
+                <h2 class="font-cinzelDeco text-2xl sm:text-4xl md:text-5xl font-bold mt-2">Featured Masterpiece</h2>
+                <div class="h-[1px] w-16 bg-gold mx-auto mt-4 mb-4"></div>
+                <p class="font-sans text-xs tracking-widest text-pearl/60 uppercase">COLLIER D'ÉTOILES IMPÉRIALES</p>
+            </div>
+
+            <!-- Main Layout Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Left Details Grid: Storytelling & Crafts Specs -->
+                <div class="col-span-1 lg:col-span-5 space-y-10 order-2 lg:order-1">
+                    <div class="space-y-4">
+                        <span class="font-cinzel text-xs tracking-[0.3em] text-gold">THE CROWN JEWEL</span>
+                        <h3 class="font-cinzel text-3xl md:text-4xl font-bold leading-tight">The Imperial Étoile</h3>
+                        <p class="font-playfair italic text-pearl/70 text-lg leading-relaxed">
+                            A legendary creation featuring an exceptional 45-carat pear-shaped D-flawless diamond floating amidst structural waves of golden filigree.
+                        </p>
+                    </div>
+
+                    <!-- Deluxe Fact Grid with high-fashion minimal structure -->
+                    <div class="grid grid-cols-2 gap-6 border-t border-b border-gold/10 py-8">
+                        <div>
+                            <span class="font-cinzel text-[10px] tracking-[0.3em] text-gold uppercase block mb-1">Total Weight</span>
+                            <span class="font-cinzel text-2xl font-semibold tracking-wider text-pearl">108.4 Carats</span>
+                        </div>
+                        <div>
+                            <span class="font-cinzel text-[10px] tracking-[0.3em] text-gold uppercase block mb-1">Sourcing</span>
+                            <span class="font-cinzel text-2xl font-semibold tracking-wider text-pearl">Botswana Premier</span>
+                        </div>
+                        <div>
+                            <span class="font-cinzel text-[10px] tracking-[0.3em] text-gold uppercase block mb-1">Artisan Time</span>
+                            <span class="font-cinzel text-2xl font-semibold tracking-wider text-pearl">420 Hours</span>
+                        </div>
+                        <div>
+                            <span class="font-cinzel text-[10px] tracking-[0.3em] text-gold uppercase block mb-1">Certification</span>
+                            <span class="font-cinzel text-2xl font-semibold tracking-wider text-pearl">GIA Flawless</span>
+                        </div>
+                    </div>
+
+                    <div class="space-y-4">
+                        <p class="font-sans text-xs text-pearl/60 leading-relaxed">
+                            Crafted by the Master Artisans of Maison Élite over a strict period of 18 months, utilizing techniques passed down through French court jewelers of the 18th century.
+                        </p>
+                        
+                        <div class="pt-4 flex flex-col sm:flex-row gap-4">
+                            <!-- Safe custom interaction to check piece details -->
+                            <button onclick="revealCraftsSpecs()" class="px-6 py-3 bg-pearl hover:bg-gold text-black hover:text-black font-cinzel text-xs tracking-[0.2em] font-semibold rounded-sm transition-all duration-300">
+                                REVEAL CRAFTSMANSHIP SECRETS
+                            </button>
+                            <a href="#contact" onclick="smoothNavigate(event, '#contact')" class="px-6 py-3 border border-gold/30 text-gold hover:border-pearl hover:text-pearl font-cinzel text-xs tracking-[0.2em] rounded-sm transition-all duration-300 flex justify-center items-center">
+                                PRIVATE DISCOVERY SESSION
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Display: Interactive Rotate & Reflection Visual -->
+                <div class="col-span-1 lg:col-span-7 order-1 lg:order-2 flex flex-col items-center justify-center">
+                    
+                    <!-- Interactive Ring/Collier Display Canvas Container -->
+                    <div class="relative w-full aspect-square max-w-[550px] bg-gradient-to-b from-onyx to-black rounded-full border border-gold/20 shadow-2xl overflow-hidden group">
+                        
+                        <!-- Three.js Masterpiece interactive viewport -->
+                        <div id="threeMasterpieceContainer" class="absolute inset-0 w-full h-full cursor-grab active:cursor-grabbing"></div>
+                        
+                        <!-- Light and reflections controller feedback -->
+                        <div class="absolute bottom-6 left-1/2 -translate-x-1/2 glass-panel-light py-2 px-4 rounded-full text-[9px] font-cinzel tracking-[0.3em] text-gold pointer-events-none flex items-center space-x-2">
+                            <i class="fa-solid fa-arrows-spin animate-spin"></i>
+                            <span>DRAG TO ROTATE & ADJUST LIGHTING</span>
+                        </div>
+                    </div>
+
+                    <!-- Hidden Specs Reveal Board (Shown on action clicking) -->
+                    <div id="craftsSpecsBoard" class="w-full max-w-[550px] mt-6 bg-onyx/80 backdrop-blur-md border border-gold/20 rounded-lg p-6 space-y-4 hidden transform translate-y-4 opacity-0 transition-all duration-500">
+                        <div class="flex justify-between items-center border-b border-gold/10 pb-2">
+                            <span class="font-cinzel text-xs tracking-[0.2em] text-gold">SPECIFICATION ANALYSIS</span>
+                            <button onclick="closeCraftsSpecs()" class="text-pearl/60 hover:text-gold"><i class="fa-solid fa-xmark"></i></button>
+                        </div>
+                        <ul class="space-y-2 text-xs font-sans text-pearl/80">
+                            <li><strong class="text-gold font-cinzel">Cut:</strong> Pear Brilliant modified brilliant cut with 144 facets</li>
+                            <li><strong class="text-gold font-cinzel">Symmetry:</strong> Excellent grade geometric mirror alignment</li>
+                            <li><strong class="text-gold font-cinzel">Structure:</strong> Sovereign 950 Platinum with 18k champagne gold prongs</li>
+                            <li><strong class="text-gold font-cinzel">Acoustic Resonance:</strong> Tuned structural resonance to eliminate micro-vibrations</li>
+                        </ul>
+                    </div>
+                    
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <section id="craftsmanship" class="relative py-24 lg:py-36 bg-obsidian overflow-hidden">
+        <!-- Parallax style light accent -->
+        <div class="absolute right-0 bottom-0 w-[50vw] h-[50vw] bg-gold/5 rounded-full blur-[130px] pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-8 lg:px-16 relative z-10">
+            
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+                
+                <!-- Left Panel: Large High-Fashion Editorial Imagery Stack -->
+                <div class="col-span-1 lg:col-span-6 relative h-[450px] sm:h-[600px]">
+                    <div class="absolute top-0 left-0 w-4/5 h-4/5 rounded-lg overflow-hidden border border-gold/10 shadow-2xl z-20">
+                        <div class="w-full h-full bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1573408301185-9146fe634ad0?auto=format&fit=crop&q=80&w=1200');"></div>
+                    </div>
+                    <div class="absolute bottom-0 right-0 w-3/5 h-3/5 rounded-lg overflow-hidden border border-gold/15 shadow-2xl z-10 transform translate-x-4 -translate-y-4">
+                        <div class="w-full h-full bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1531747118685-ca8fa6e08806?auto=format&fit=crop&q=80&w=800');"></div>
+                    </div>
+                    
+                    <!-- Decorative Floating Monogram Frame -->
+                    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-48 h-48 border border-gold/30 rounded-full z-30 flex items-center justify-center pointer-events-none glass-panel backdrop-blur-sm">
+                        <span class="font-cinzelDeco text-4xl text-gold/60">ME</span>
+                    </div>
+                </div>
+
+                <!-- Right Panel: Emotional Storytelling of French Heritage -->
+                <div class="col-span-1 lg:col-span-6 space-y-8">
+                    <span class="font-cinzel text-xs tracking-[0.5em] text-gold uppercase">HERITAGE ET SAVOIR-FAIRE</span>
+                    <h2 class="font-cinzelDeco text-2xl sm:text-4xl md:text-5xl font-bold">The French Art of Creation</h2>
+                    <div class="h-[1px] w-24 bg-gold"></div>
+
+                    <div class="space-y-6 font-playfair italic text-pearl/80 text-lg leading-relaxed">
+                        <p>
+                            “To craft haute joaillerie is to conquer light itself. It is the architectural geometry of setting pure mineral diamonds into metal to represent pure devotion.”
+                        </p>
+                    </div>
+
+                    <div class="space-y-4 text-xs font-sans text-pearl/60 leading-relaxed">
+                        <p>
+                            Every single luxury gemstone that enters Maison Élite undergoes absolute scrutiny by three generational French gemologists. Handcrafted in our historic atelier overlooking Place Vendôme, we preserve specialized methods from the 1700s, including sovereign wax carving, fluid gold filigree, and exquisite hand-burnished reflections.
+                        </p>
+                        <p>
+                            We acquire diamonds exclusively from verified direct mines with stellar ecological charters, promoting sustainability alongside timeless royalty.
+                        </p>
+                    </div>
+
+                    <!-- Modern progress highlight counters -->
+                    <div class="grid grid-cols-3 gap-4 pt-4 text-center">
+                        <div class="p-4 glass-panel rounded-lg border border-gold/10">
+                            <span class="block font-cinzel text-xl md:text-2xl text-gold font-bold">1748</span>
+                            <span class="font-sans text-[9px] tracking-widest text-pearl/50 uppercase">FOUNDED IN PARIS</span>
+                        </div>
+                        <div class="p-4 glass-panel rounded-lg border border-gold/10">
+                            <span class="block font-cinzel text-xl md:text-2xl text-gold font-bold">100%</span>
+                            <span class="font-sans text-[9px] tracking-widest text-pearl/50 uppercase">CONFLICT FREE</span>
+                        </div>
+                        <div class="p-4 glass-panel rounded-lg border border-gold/10">
+                            <span class="block font-cinzel text-xl md:text-2xl text-gold font-bold">Elite</span>
+                            <span class="font-sans text-[9px] tracking-widest text-pearl/50 uppercase">GLOBAL PATRONAGE</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <section id="experience" class="relative py-24 lg:py-36 bg-black overflow-hidden border-t border-gold/10">
+        <!-- Visual effects glowing gold elements and atmospheric background -->
+        <div class="absolute left-0 bottom-0 w-[45vw] h-[45vw] bg-gold/5 rounded-full blur-[140px] pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-8 lg:px-16 relative z-10">
+            
+            <!-- Private Club Intro Header -->
+            <div class="max-w-3xl mx-auto text-center space-y-6 mb-20">
+                <span class="font-cinzel text-xs tracking-[0.5em] text-gold uppercase">L'ÉLITE PRIVÉE</span>
+                <h2 class="font-cinzelDeco text-2xl sm:text-4xl md:text-5xl font-bold">Exclusive Club Experience</h2>
+                <div class="h-[1px] w-16 bg-gold mx-auto mt-4"></div>
+                <p class="font-playfair italic text-pearl/70 text-base">
+                    “An ultra-exclusive luxury haven designed exclusively for noble patrons, high-net-worth connoisseurs, and royal jewelry collectors.”
+                </p>
+            </div>
+
+            <!-- Experience Matrix cards -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <!-- Experience Item 1 -->
+                <div class="glass-panel p-8 sm:p-10 rounded-lg space-y-6 hover:border-gold/60 transition-all duration-500 transform hover:-translate-y-2 relative group overflow-hidden shadow-xl">
+                    <div class="absolute -right-8 -bottom-8 text-gold/5 text-8xl group-hover:text-gold/10 transition-colors duration-500 font-cinzelDeco">I</div>
+                    <div class="w-12 h-12 rounded-full border border-gold/30 flex items-center justify-center text-gold text-lg mb-4">
+                        <i class="fa-solid fa-hotel"></i>
+                    </div>
+                    <h3 class="font-cinzel text-xl font-bold tracking-wider">Private Luxury Consultations</h3>
+                    <p class="font-sans text-xs sm:text-sm text-pearl/60 leading-relaxed">
+                        Access dedicated private suites in Paris, Geneva, New York, and Tokyo. Meet privately with elite jewelry advisors to craft your dream statements.
+                    </p>
+                </div>
+
+                <!-- Experience Item 2 -->
+                <div class="glass-panel p-8 sm:p-10 rounded-lg space-y-6 hover:border-gold/60 transition-all duration-500 transform hover:-translate-y-2 relative group overflow-hidden shadow-xl">
+                    <div class="absolute -right-8 -bottom-8 text-gold/5 text-8xl group-hover:text-gold/10 transition-colors duration-500 font-cinzelDeco">II</div>
+                    <div class="w-12 h-12 rounded-full border border-gold/30 flex items-center justify-center text-gold text-lg mb-4">
+                        <i class="fa-solid fa-bezier-curve"></i>
+                    </div>
+                    <h3 class="font-cinzel text-xl font-bold tracking-wider">Bespoke Jewelry Design</h3>
+                    <p class="font-sans text-xs sm:text-sm text-pearl/60 leading-relaxed">
+                        Collaborate in real-time with our design house Directors. Digitize, paint, and curate your family’s generational legacy coat-of-arms in platinum and diamond.
+                    </p>
+                </div>
+
+                <!-- Experience Item 3 -->
+                <div class="glass-panel p-8 sm:p-10 rounded-lg space-y-6 hover:border-gold/60 transition-all duration-500 transform hover:-translate-y-2 relative group overflow-hidden shadow-xl">
+                    <div class="absolute -right-8 -bottom-8 text-gold/5 text-8xl group-hover:text-gold/10 transition-colors duration-500 font-cinzelDeco">III</div>
+                    <div class="w-12 h-12 rounded-full border border-gold/30 flex items-center justify-center text-gold text-lg mb-4">
+                        <i class="fa-solid fa-envelope-open-text"></i>
+                    </div>
+                    <h3 class="font-cinzel text-xl font-bold tracking-wider">Invitation-Only Showcases</h3>
+                    <p class="font-sans text-xs sm:text-sm text-pearl/60 leading-relaxed">
+                        Receive priority invitations to private yacht parties during Monaco Yacht Show, and closed-door champagne previews during Paris Fashion Week.
+                    </p>
+                </div>
+
+            </div>
+
+            <!-- Exclusive RSVP Box -->
+            <div class="mt-16 glass-panel rounded-lg p-8 sm:p-12 text-center max-w-4xl mx-auto border border-gold/30 relative overflow-hidden shadow-2xl">
+                <!-- Golden particle accents inside container -->
+                <div class="absolute -left-12 -top-12 w-24 h-24 bg-gold/10 rounded-full blur-xl"></div>
+                
+                <div class="space-y-6 relative z-10">
+                    <span class="font-cinzel text-[10px] tracking-[0.4em] text-gold">ADMISSION DE PRESTIGE</span>
+                    <h3 class="font-cinzel text-2xl sm:text-3xl font-bold">Request Private Club Invitation</h3>
+                    <p class="font-playfair italic text-pearl/70 max-w-xl mx-auto text-sm sm:text-base leading-relaxed">
+                        Maison Élite operates on an exclusive tier of selection. To join the elite portfolio of luxury jewelry collectors, submit your registry request below.
+                    </p>
+                    <div class="pt-4">
+                        <button onclick="openMembershipForm()" class="px-8 py-3 bg-gradient-to-r from-gold to-gold-dark text-black hover:from-gold-light hover:to-gold font-cinzel text-xs font-bold tracking-[0.25em] rounded-sm transition-all duration-500 shadow-xl shadow-gold/20">
+                            INQUIRE FOR MEMBERSHIP
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="py-24 lg:py-36 bg-obsidian overflow-hidden border-t border-gold/10 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-8 lg:px-16">
+            
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Left Editorial Quotes Section -->
+                <div class="col-span-1 lg:col-span-5 space-y-12">
+                    <div class="space-y-4">
+                        <span class="font-cinzel text-xs tracking-[0.5em] text-gold uppercase">PATRON VERDICTS</span>
+                        <h2 class="font-cinzelDeco text-2xl sm:text-4xl font-bold">Words from the Sovereign</h2>
+                        <div class="h-[1px] w-12 bg-gold"></div>
+                    </div>
+
+                    <!-- Deluxe Testimonial Carousel Element -->
+                    <div class="relative min-h-[220px]">
+                        <div class="space-y-4 absolute inset-0 transition-all duration-500 opacity-100 transform translate-x-0" id="quote-1">
+                            <p class="font-playfair italic text-xl md:text-2xl text-pearl/80 leading-relaxed">
+                                “Maison Élite did not just craft a tiara for my wedding; they engineered an architectural crown of eternal light. It is heirloom poetry in gold.”
+                            </p>
+                            <div>
+                                <h4 class="font-cinzel text-sm text-gold tracking-widest font-semibold">DUCHESS ALÉXIA DE BOURBON</h4>
+                                <span class="text-[9px] tracking-widest font-sans text-pearl/40">MARSEILLE, FRANCE</span>
+                            </div>
+                        </div>
+
+                        <div class="space-y-4 absolute inset-0 transition-all duration-500 opacity-0 transform translate-x-8" id="quote-2">
+                            <p class="font-playfair italic text-xl md:text-2xl text-pearl/80 leading-relaxed">
+                                “Their Place Vendôme boutique feels like entering a private royal sanctuary. The bespoke designs reflect true haute couture mastery.”
+                            </p>
+                            <div>
+                                <h4 class="font-cinzel text-sm text-gold tracking-widest font-semibold">LADY KATHERINE STERLING</h4>
+                                <span class="text-[9px] tracking-widest font-sans text-pearl/40">LONDON, UK</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Slide Controls -->
+                    <div class="flex items-center space-x-4 pt-4">
+                        <button onclick="prevQuote()" class="w-10 h-10 rounded-full border border-gold/30 flex items-center justify-center text-gold hover:text-pearl hover:border-pearl transition-colors duration-300">
+                            <i class="fa-solid fa-arrow-left-long text-xs"></i>
+                        </button>
+                        <button onclick="nextQuote()" class="w-10 h-10 rounded-full border border-gold/30 flex items-center justify-center text-gold hover:text-pearl hover:border-pearl transition-colors duration-300">
+                            <i class="fa-solid fa-arrow-right-long text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right Cinematic Gallery Panel -->
+                <div class="col-span-1 lg:col-span-7 grid grid-cols-2 gap-4">
+                    <div class="space-y-4">
+                        <div class="relative overflow-hidden rounded-lg aspect-[3/4] border border-pearl/10 shadow-2xl group">
+                            <div class="absolute inset-0 bg-cover bg-center transform group-hover:scale-105 transition-transform duration-700" style="background-image: url('https://images.unsplash.com/photo-1543294001-f7cbfe92237e?auto=format&fit=crop&q=80&w=800');"></div>
+                            <div class="absolute inset-0 bg-black/35 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                                <span class="font-cinzel text-[10px] tracking-widest text-gold bg-black/60 px-4 py-2 border border-gold/25 rounded-full">VIEW GALLERY</span>
+                            </div>
+                        </div>
+                        <div class="relative overflow-hidden rounded-lg aspect-square border border-pearl/10 shadow-2xl group">
+                            <div class="absolute inset-0 bg-cover bg-center transform group-hover:scale-105 transition-transform duration-700" style="background-image: url('https://images.unsplash.com/photo-1506630448388-4e683c67ddb0?auto=format&fit=crop&q=80&w=800');"></div>
+                        </div>
+                    </div>
+                    <div class="space-y-4 pt-8">
+                        <div class="relative overflow-hidden rounded-lg aspect-square border border-pearl/10 shadow-2xl group">
+                            <div class="absolute inset-0 bg-cover bg-center transform group-hover:scale-105 transition-transform duration-700" style="background-image: url('https://images.unsplash.com/photo-1617038260897-41a1f14a8ca0?auto=format&fit=crop&q=80&w=800');"></div>
+                        </div>
+                        <div class="relative overflow-hidden rounded-lg aspect-[3/4] border border-pearl/10 shadow-2xl group">
+                            <div class="absolute inset-0 bg-cover bg-center transform group-hover:scale-105 transition-transform duration-700" style="background-image: url('https://images.unsplash.com/photo-1512163143273-bde0e3cc7407?auto=format&fit=crop&q=80&w=800');"></div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <section id="contact" class="relative py-24 lg:py-36 bg-black overflow-hidden border-t border-gold/10">
+        <div class="absolute top-0 right-0 w-[40vw] h-[40vw] bg-gold/5 rounded-full blur-[140px] pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-8 lg:px-16 relative z-10">
+            
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
+                
+                <!-- Left: Boutique location specifications & direct details -->
+                <div class="col-span-1 lg:col-span-5 space-y-10">
+                    <div class="space-y-4">
+                        <span class="font-cinzel text-xs tracking-[0.5em] text-gold uppercase">RÉSIDER EN ÉLITE</span>
+                        <h2 class="font-cinzelDeco text-3xl sm:text-4xl lg:text-5xl font-bold">Inquire & Consult</h2>
+                        <div class="h-[1px] w-16 bg-gold"></div>
+                        <p class="font-playfair italic text-pearl/70 leading-relaxed text-base sm:text-lg">
+                            “The doorway to absolute radiance awaits your personal touch. Secure your private session at our flagship ateliers.”
+                        </p>
+                    </div>
+
+                    <!-- Contact coordinates listed cleanly -->
+                    <div class="space-y-6 pt-4 font-cinzel text-xs tracking-wider">
+                        
+                        <div class="flex items-start space-x-4">
+                            <div class="text-gold mt-1"><i class="fa-solid fa-location-dot"></i></div>
+                            <div>
+                                <p class="text-gold font-bold mb-1">Maison Élite Flagship Atelier</p>
+                                <p class="text-pearl/70 normal-case font-sans leading-relaxed">
+                                    12 Place Vendôme, 75001 Paris, France
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start space-x-4">
+                            <div class="text-gold mt-1"><i class="fa-solid fa-phone"></i></div>
+                            <div>
+                                <p class="text-gold font-bold mb-1">Elite Concierge Line</p>
+                                <p class="text-pearl/70 normal-case font-sans">+33 (0) 1 42 68 53 00</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start space-x-4">
+                            <div class="text-gold mt-1"><i class="fa-solid fa-envelope"></i></div>
+                            <div>
+                                <p class="text-gold font-bold mb-1">Digital Correspondence</p>
+                                <p class="text-pearl/70 normal-case font-sans">concierge@maisoneliteparis.com</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start space-x-4">
+                            <div class="text-gold mt-1"><i class="fa-solid fa-clock"></i></div>
+                            <div>
+                                <p class="text-gold font-bold mb-1">Bespoke Hours</p>
+                                <p class="text-pearl/70 normal-case font-sans leading-relaxed">
+                                    Monday - Saturday: 10:00 - 19:00 (Private Appointment Only)
+                                </p>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="pt-4 border-t border-gold/10 space-y-3">
+                        <span class="font-cinzel text-[10px] tracking-[0.4em] text-pearl/40 uppercase block">Follow Our Journey</span>
+                        <div class="flex space-x-4 text-gold text-lg">
+                            <a href="#" class="hover:text-pearl transition-colors duration-300"><i class="fa-brands fa-instagram"></i></a>
+                            <a href="#" class="hover:text-pearl transition-colors duration-300"><i class="fa-brands fa-pinterest"></i></a>
+                            <a href="#" class="hover:text-pearl transition-colors duration-300"><i class="fa-brands fa-vimeo"></i></a>
+                            <a href="#" class="hover:text-pearl transition-colors duration-300"><i class="fa-brands fa-youtube"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Ultra-premium Interactive Reservation Form -->
+                <div class="col-span-1 lg:col-span-7 glass-panel p-8 sm:p-12 rounded-xl relative shadow-2xl border border-gold/25">
+                    
+                    <h3 class="font-cinzel text-xl sm:text-2xl font-bold text-center tracking-widest text-pearl mb-8">Book a Private Appointment</h3>
+                    
+                    <form id="appointmentForm" class="space-y-6" onsubmit="handleAppointmentSubmit(event)">
+                        
+                        <!-- Client Personal Name -->
+                        <div class="space-y-2">
+                            <label class="font-cinzel text-[10px] tracking-[0.3em] text-gold uppercase block">Your Full Title & Name</label>
+                            <input type="text" required placeholder="e.g. Countess Catherine de Guise" class="w-full bg-onyx/60 border border-gold/20 focus:border-gold focus:outline-none p-4 text-pearl placeholder-pearl/30 text-xs tracking-wider rounded-sm transition-all duration-300">
+                        </div>
+
+                        <!-- Contact Coordinates -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <div class="space-y-2">
+                                <label class="font-cinzel text-[10px] tracking-[0.3em] text-gold uppercase block">Email Address</label>
+                                <input type="email" required placeholder="name@domain.com" class="w-full bg-onyx/60 border border-gold/20 focus:border-gold focus:outline-none p-4 text-pearl placeholder-pearl/30 text-xs tracking-wider rounded-sm transition-all duration-300">
+                            </div>
+                            <div class="space-y-2">
+                                <label class="font-cinzel text-[10px] tracking-[0.3em] text-gold uppercase block">Private Phone Number</label>
+                                <input type="tel" required placeholder="+33 (0) 6..." class="w-full bg-onyx/60 border border-gold/20 focus:border-gold focus:outline-none p-4 text-pearl placeholder-pearl/30 text-xs tracking-wider rounded-sm transition-all duration-300">
+                            </div>
+                        </div>
+
+                        <!-- Desired Experience / Category -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <div class="space-y-2">
+                                <label class="font-cinzel text-[10px] tracking-[0.3em] text-gold uppercase block">Collection Interest</label>
+                                <select class="w-full bg-onyx/80 border border-gold/20 focus:border-gold focus:outline-none p-4 text-pearl text-xs tracking-wider rounded-sm transition-all duration-300">
+                                    <option value="diamond">The Diamond Collection</option>
+                                    <option value="royal">Royal Gold Collection</option>
+                                    <option value="noir">Noir Élite Collection</option>
+                                    <option value="platinum">Platinum Prestige</option>
+                                    <option value="bespoke">Bespoke Couture Design</option>
+                                </select>
+                            </div>
+                            <div class="space-y-2">
+                                <label class="font-cinzel text-[10px] tracking-[0.3em] text-gold uppercase block">Preferred Location</label>
+                                <select class="w-full bg-onyx/80 border border-gold/20 focus:border-gold focus:outline-none p-4 text-pearl text-xs tracking-wider rounded-sm transition-all duration-300">
+                                    <option value="paris">Flagship Place Vendôme, Paris</option>
+                                    <option value="geneva">Rue du Rhône, Geneva</option>
+                                    <option value="london">Mayfair Luxury Suite, London</option>
+                                    <option value="newyork">Fifth Avenue, New York</option>
+                                    <option value="digital">Premium Live Video Consultation</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Special Requests Message Area -->
+                        <div class="space-y-2">
+                            <label class="font-cinzel text-[10px] tracking-[0.3em] text-gold uppercase block">Special Requirements / Heirloom Requests</label>
+                            <textarea rows="4" placeholder="Describe the masterpiece you seek to design or explore..." class="w-full bg-onyx/60 border border-gold/20 focus:border-gold focus:outline-none p-4 text-pearl placeholder-pearl/30 text-xs tracking-wider rounded-sm transition-all duration-300"></textarea>
+                        </div>
+
+                        <!-- Submit Button with Gold Glitter Effect -->
+                        <button type="submit" class="w-full py-4 bg-gradient-to-r from-gold via-gold-dark to-gold text-black hover:from-gold-light hover:to-gold font-cinzel text-xs font-bold tracking-[0.3em] uppercase rounded-sm transition-all duration-500 shadow-xl shadow-gold/20 hover:shadow-gold/40">
+                            REQUEST EXCLUSIVE ACCESS
+                        </button>
+
+                    </form>
+
+                    <!-- Safe In-Page Custom Submission Message Box -->
+                    <div id="submitSuccessBox" class="absolute inset-0 bg-obsidian/95 flex flex-col justify-center items-center text-center p-8 hidden rounded-xl transition-opacity duration-500">
+                        <div class="w-16 h-16 rounded-full border border-gold flex items-center justify-center text-gold text-2xl mb-6 animate-pulse">
+                            <i class="fa-solid fa-envelope-circle-check"></i>
+                        </div>
+                        <h4 class="font-cinzel text-xl tracking-widest text-gold mb-2">Request Safely Logged</h4>
+                        <p class="font-playfair italic text-pearl/85 max-w-sm text-sm mb-4">
+                            “An Elite Private Concierge will confirm your luxury appointment within the hour via secure channel.”
+                        </p>
+                        <button onclick="resetAppointmentForm()" class="px-6 py-2 border border-gold/40 text-gold hover:text-pearl hover:border-pearl text-xs tracking-[0.2em] font-cinzel transition-all duration-300 rounded-sm">
+                            SUBMIT ANOTHER ENQUIRY
+                        </button>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <footer class="bg-obsidian py-16 px-4 sm:px-8 lg:px-16 border-t border-gold/15">
+        <div class="max-w-7xl mx-auto flex flex-col justify-center items-center text-center space-y-8">
+            
+            <!-- Monogram Frame Footer -->
+            <div class="w-16 h-16 border border-gold/30 rounded-full flex items-center justify-center text-gold font-cinzelDeco text-2xl tracking-widest">
+                ME
+            </div>
+
+            <!-- French Luxury Branding Quote -->
+            <p class="font-cinzel text-xs sm:text-sm tracking-[0.4em] text-gold uppercase">
+                MAISON ÉLITE PARIS — PLACE VENDÔME
+            </p>
+            <p class="font-playfair italic text-xs text-pearl/40 max-w-lg leading-relaxed">
+                “Forging physical light into historical statements since 1748. Crafted in Paris, treasured for infinity across royal courts.”
+            </p>
+
+            <!-- Quick Navigation Footnotes -->
+            <div class="flex flex-wrap justify-center gap-6 font-cinzel text-[10px] tracking-widest text-pearl/60">
+                <a href="#home" onclick="smoothNavigate(event, '#home')" class="hover:text-gold transition-colors">HOME</a>
+                <span>•</span>
+                <a href="#collections" onclick="smoothNavigate(event, '#collections')" class="hover:text-gold transition-colors">COLLECTIONS</a>
+                <span>•</span>
+                <a href="#craftsmanship" onclick="smoothNavigate(event, '#craftsmanship')" class="hover:text-gold transition-colors">CRAFTSMANSHIP</a>
+                <span>•</span>
+                <a href="#masterpiece" onclick="smoothNavigate(event, '#masterpiece')" class="hover:text-gold transition-colors">MASTERPIECE</a>
+                <span>•</span>
+                <a href="#experience" onclick="smoothNavigate(event, '#experience')" class="hover:text-gold transition-colors">EXPERIENCE</a>
+                <span>•</span>
+                <a href="#contact" onclick="smoothNavigate(event, '#contact')" class="hover:text-gold transition-colors">CONTACT Desk</a>
+            </div>
+
+            <div class="h-[1px] w-full bg-gold/10 max-w-xl"></div>
+
+            <div class="space-y-2 text-[10px] font-sans text-pearl/30 tracking-widest uppercase">
+                <p>&copy; 2026 MAISON ÉLITE PARIS. ALL ROYAL RIGHTS REGISTERED.</p>
+                <p class="text-[9px] lowercase font-light">Subject to Place Vendôme Luxury Guild Charters.</p>
+            </div>
+
+        </div>
+    </footer>
+
+    <div id="membershipModal" class="fixed inset-0 bg-black/90 backdrop-blur-2xl z-[10000] hidden flex items-center justify-center p-4 transition-all duration-500">
+        <div class="glass-panel max-w-md w-full p-8 rounded-xl relative border border-gold/30 space-y-6">
+            <button onclick="closeMembershipForm()" class="absolute top-4 right-4 text-pearl/50 hover:text-gold text-lg">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="text-center space-y-2">
+                <span class="font-cinzel text-[10px] tracking-[0.4em] text-gold uppercase">RESERVÉ À L'ÉLITE</span>
+                <h3 class="font-cinzel text-xl font-bold">Privé Registry Invitation</h3>
+                <p class="font-playfair italic text-xs text-pearl/60">Registry secures priority catalog previews & high-profile boutique keys.</p>
+            </div>
+            <div class="space-y-4">
+                <input id="membershipEmail" type="email" placeholder="Your Personal Secure Email" class="w-full bg-onyx/70 border border-gold/20 focus:border-gold focus:outline-none p-3 text-xs text-pearl tracking-wider rounded-sm">
+                <button onclick="submitMembershipRegistry()" class="w-full py-3 bg-gradient-to-r from-gold to-gold-dark text-black font-cinzel text-[10px] tracking-widest font-bold rounded-sm hover:scale-105 transition-transform duration-300">
+                    REQUEST VERIFICATION KEY
+                </button>
+                <p id="membershipFeedback" class="text-center text-[10px] text-gold tracking-widest font-cinzel hidden"></p>
+            </div>
+        </div>
+    </div>
+
+
+    <script>
+        const customCursor = document.getElementById('customCursor');
+        const customCursorRing = document.getElementById('customCursorRing');
+        const ambientGlow = document.getElementById('ambientGlow');
+        
+        // Dynamic Mouse Coordinates tracking for premium custom cursor and glowing highlights
+        let cursorX = 0, cursorY = 0;
+        let ringX = 0, ringY = 0;
+
+        window.addEventListener('mousemove', (e) => {
+            cursorX = e.clientX;
+            cursorY = e.clientY;
+            
+            // Instantly position center dot
+            customCursor.style.left = `${cursorX}px`;
+            customCursor.style.top = `${cursorY}px`;
+            
+            // Update ambient follow glow gradient background
+            ambientGlow.style.setProperty('--x', `${cursorX}px`);
+            ambientGlow.style.setProperty('--y', `${cursorY}px`);
+        });
+
+        // Smooth trailing effect for cursor ring
+        function animateCursorRing() {
+            ringX += (cursorX - ringX) * 0.15;
+            ringY += (cursorY - ringY) * 0.15;
+            
+            customCursorRing.style.left = `${ringX}px`;
+            customCursorRing.style.top = `${ringY}px`;
+            
+            requestAnimationFrame(animateCursorRing);
+        }
+        animateCursorRing();
+
+        // Hook up mouse hover event bindings across all premium interactions
+        function registerPremiumInteractiveHoverEffects() {
+            const targets = document.querySelectorAll('a, button, select, input, textarea, [onclick]');
+            targets.forEach(el => {
+                el.addEventListener('mouseenter', () => {
+                    document.body.classList.add('hovering-interactive');
+                });
+                el.addEventListener('mouseleave', () => {
+                    document.body.classList.remove('hovering-interactive');
+                });
+            });
+        }
+        registerPremiumInteractiveHoverEffects();
+
+        let progress = 0;
+        const progressEl = document.getElementById('loader-progress');
+        
+        const loaderInterval = setInterval(() => {
+            progress += Math.floor(Math.random() * 8) + 2;
+            if (progress >= 100) {
+                progress = 100;
+                clearInterval(loaderInterval);
+                executePreloaderExit();
+            }
+            progressEl.textContent = `${String(progress).padStart(2, '0')}%`;
+        }, 50);
+
+        function executePreloaderExit() {
+            const tl = gsap.timeline();
+            
+            tl.to('#loader-progress', { duration: 0.3, opacity: 0 });
+            tl.to('#loader-logo', { duration: 0.6, y: -20, opacity: 0, ease: 'power3.in' });
+            tl.to('#loader-subtitle', { duration: 0.4, y: -20, opacity: 0 });
+            tl.to('#loader-tagline', { duration: 0.4, y: -20, opacity: 0 }, "-=0.2");
+            tl.to('#loader-line-parent', { duration: 0.5, width: 0 });
+            
+            // Slide open the premium dual entry panels
+            tl.to('.loader-panel:first-child', { duration: 0.8, scaleX: 0, ease: 'power4.inOut' }, "-=0.2");
+            tl.to('.loader-panel:last-child', { duration: 0.8, scaleX: 0, ease: 'power4.inOut' }, "<");
+            
+            // Fade out preloader main screen container completely
+            tl.to('#preloader', { duration: 0.5, opacity: 0, pointerEvents: 'none' }, "-=0.4");
+            
+            // Trigger beautiful entrance animation of Hero Typography details
+            tl.from('#home h1', { duration: 1, y: 50, opacity: 0, ease: 'power4.out' });
+            tl.from('#home p', { duration: 1, y: 30, opacity: 0, ease: 'power4.out' }, "-=0.7");
+            tl.from('#home a', { duration: 0.8, scale: 0.95, opacity: 0, stagger: 0.2 }, "-=0.6");
+        }
+
+
+        const canvas = document.getElementById('heroParticlesCanvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class LuxuryParticle {
+            constructor() {
+                this.reset();
+            }
+            reset() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 1.5 + 0.5;
+                this.speedX = Math.random() * 0.1 - 0.05;
+                this.speedY = Math.random() * -0.2 - 0.1; // Move slowly upwards like diamonds bubbles
+                this.alpha = Math.random() * 0.6 + 0.2;
+                this.pulseSpeed = Math.random() * 0.02 + 0.005;
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                this.alpha += this.pulseSpeed;
+                if (this.alpha > 0.8 || this.alpha < 0.2) {
+                    this.pulseSpeed = -this.pulseSpeed;
+                }
+                if (this.y < 0) {
+                    this.reset();
+                    this.y = canvas.height;
+                }
+            }
+            draw() {
+                ctx.fillStyle = `rgba(212, 175, 55, ${this.alpha})`;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        for (let i = 0; i < 40; i++) {
+            particles.push(new LuxuryParticle());
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            requestAnimationFrame(animateParticles);
+        }
+        animateParticles();
+
+
+        let sceneH, cameraH, rendererH, diamondMesh;
+
+        function initThreeHeroDiamond() {
+            const container = document.getElementById('threeDiamondContainer');
+            if (!container) return;
+
+            sceneH = new THREE.Scene();
+            cameraH = new THREE.PerspectiveCamera(45, container.clientWidth / container.clientHeight, 0.1, 100);
+            cameraH.position.z = 6;
+
+            rendererH = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+            rendererH.setSize(container.clientWidth, container.clientHeight);
+            rendererH.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            container.appendChild(rendererH.domElement);
+
+            // Crafting an Octahedron / Polyhedron Diamond Geometry
+            const geometry = new THREE.OctahedronGeometry(1.8, 1); // Subdivided to look high-fashion faceted
+            
+            // Custom premium Physically Based Glass/Diamond material
+            const material = new THREE.MeshPhysicalMaterial({
+                color: 0xffffff,
+                metalness: 0.1,
+                roughness: 0.05,
+                transparent: true,
+                opacity: 0.85,
+                transmission: 0.9,  // Glass transmission
+                ior: 2.4,           // True index of refraction for diamonds
+                side: THREE.DoubleSide,
+                depthWrite: false,
+                clearcoat: 1.0,
+                clearcoatRoughness: 0.1
+            });
+
+            diamondMesh = new THREE.Mesh(geometry, material);
+            sceneH.add(diamondMesh);
+
+            // Adding a wireframe outer mesh layer for futuristic digital look
+            const wireframeGeo = new THREE.OctahedronGeometry(1.81, 1);
+            const wireframeMat = new THREE.MeshBasicMaterial({
+                color: 0xD4AF37,
+                wireframe: true,
+                transparent: true,
+                opacity: 0.25
+            });
+            const wireframeMesh = new THREE.Mesh(wireframeGeo, wireframeMat);
+            diamondMesh.add(wireframeMesh);
+
+            // High-precision setup of spotlights to simulate gemstone reflections
+            const ambientLight = new THREE.AmbientLight(0xffffff, 0.4);
+            sceneH.add(ambientLight);
+
+            const goldSpot = new THREE.SpotLight(0xD4AF37, 2.5);
+            goldSpot.position.set(5, 5, 5);
+            sceneH.add(goldSpot);
+
+            const whiteSpot = new THREE.SpotLight(0xffffff, 2.0);
+            whiteSpot.position.set(-5, -5, 5);
+            sceneH.add(whiteSpot);
+
+            // Mouse Drag interaction variables for custom rotation
+            let isDragging = false;
+            let prevMouseX = 0, prevMouseY = 0;
+
+            container.addEventListener('mousedown', (e) => {
+                isDragging = true;
+                prevMouseX = e.clientX;
+                prevMouseY = e.clientY;
+            });
+
+            window.addEventListener('mouseup', () => { isDragging = false; });
+
+            window.addEventListener('mousemove', (e) => {
+                if (!isDragging) return;
+                const deltaX = e.clientX - prevMouseX;
+                const deltaY = e.clientY - prevMouseY;
+                
+                diamondMesh.rotation.y += deltaX * 0.007;
+                diamondMesh.rotation.x += deltaY * 0.007;
+                
+                prevMouseX = e.clientX;
+                prevMouseY = e.clientY;
+            });
+
+            // Touch support for dragging
+            container.addEventListener('touchstart', (e) => {
+                isDragging = true;
+                prevMouseX = e.touches[0].clientX;
+                prevMouseY = e.touches[0].clientY;
+            });
+            window.addEventListener('touchend', () => { isDragging = false; });
+            container.addEventListener('touchmove', (e) => {
+                if (!isDragging) return;
+                const deltaX = e.touches[0].clientX - prevMouseX;
+                const deltaY = e.touches[0].clientY - prevMouseY;
+                diamondMesh.rotation.y += deltaX * 0.007;
+                diamondMesh.rotation.x += deltaY * 0.007;
+                prevMouseX = e.touches[0].clientX;
+                prevMouseY = e.touches[0].clientY;
+            });
+
+            function render() {
+                requestAnimationFrame(render);
+                // Idle floating rotation when user isn't actively dragging
+                if (!isDragging) {
+                    diamondMesh.rotation.y += 0.003;
+                    diamondMesh.rotation.x += 0.001;
+                }
+                rendererH.render(sceneH, cameraH);
+            }
+            render();
+
+            // Handle Resize
+            window.addEventListener('resize', () => {
+                cameraH.aspect = container.clientWidth / container.clientHeight;
+                cameraH.updateProjectionMatrix();
+                rendererH.setSize(container.clientWidth, container.clientHeight);
+            });
+        }
+        window.onload = function() {
+            initThreeHeroDiamond();
+            initThreeMasterpieceCrown();
+        };
+
+
+        let sceneM, cameraM, rendererM, masterpieceMesh;
+
+        function initThreeMasterpieceCrown() {
+            const container = document.getElementById('threeMasterpieceContainer');
+            if (!container) return;
+
+            sceneM = new THREE.Scene();
+            cameraM = new THREE.PerspectiveCamera(45, container.clientWidth / container.clientHeight, 0.1, 100);
+            cameraM.position.z = 5.5;
+
+            rendererM = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+            rendererM.setSize(container.clientWidth, container.clientHeight);
+            rendererM.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            container.appendChild(rendererM.domElement);
+
+            // Build a dynamic torus ring with geometric points representing gemstones
+            const ringGeo = new THREE.TorusGeometry(1.5, 0.25, 16, 64);
+            const ringMat = new THREE.MeshPhysicalMaterial({
+                color: 0xD4AF37,
+                metalness: 0.9,
+                roughness: 0.1,
+                clearcoat: 1.0
+            });
+            masterpieceMesh = new THREE.Mesh(ringGeo, ringMat);
+            
+            // Add diamond node arrays protruding along the crown/torus surface
+            const diamondGeo = new THREE.IcosahedronGeometry(0.35, 1);
+            const diamondMat = new THREE.MeshPhysicalMaterial({
+                color: 0xffffff,
+                transparent: true,
+                transmission: 0.9,
+                ior: 2.4,
+                roughness: 0.0
+            });
+
+            for (let i = 0; i < 8; i++) {
+                const angle = (i / 8) * Math.PI * 2;
+                const jewel = new THREE.Mesh(diamondGeo, diamondMat);
+                jewel.position.set(Math.cos(angle) * 1.5, Math.sin(angle) * 1.5, 0.1);
+                masterpieceMesh.add(jewel);
+            }
+
+            sceneM.add(masterpieceMesh);
+
+            // Lighting for masterpiece scene
+            const ambient = new THREE.AmbientLight(0xffffff, 0.3);
+            sceneM.add(ambient);
+
+            const keyLight = new THREE.PointLight(0xffffff, 2.0);
+            keyLight.position.set(3, 4, 3);
+            sceneM.add(keyLight);
+
+            const goldAccentLight = new THREE.PointLight(0xD4AF37, 1.5);
+            goldAccentLight.position.set(-3, -3, 3);
+            sceneM.add(goldAccentLight);
+
+            // Mouse / Touch Interaction Controls
+            let isDragging = false;
+            let prevMouseX = 0, prevMouseY = 0;
+
+            container.addEventListener('mousedown', (e) => {
+                isDragging = true;
+                prevMouseX = e.clientX;
+                prevMouseY = e.clientY;
+            });
+
+            window.addEventListener('mouseup', () => { isDragging = false; });
+
+            window.addEventListener('mousemove', (e) => {
+                if (!isDragging) return;
+                const deltaX = e.clientX - prevMouseX;
+                const deltaY = e.clientY - prevMouseY;
+                
+                masterpieceMesh.rotation.y += deltaX * 0.007;
+                masterpieceMesh.rotation.x += deltaY * 0.007;
+                
+                prevMouseX = e.clientX;
+                prevMouseY = e.clientY;
+            });
+
+            // Touch events
+            container.addEventListener('touchstart', (e) => {
+                isDragging = true;
+                prevMouseX = e.touches[0].clientX;
+                prevMouseY = e.touches[0].clientY;
+            });
+            window.addEventListener('touchend', () => { isDragging = false; });
+            container.addEventListener('touchmove', (e) => {
+                if (!isDragging) return;
+                const deltaX = e.touches[0].clientX - prevMouseX;
+                const deltaY = e.touches[0].clientY - prevMouseY;
+                masterpieceMesh.rotation.y += deltaX * 0.007;
+                masterpieceMesh.rotation.x += deltaY * 0.007;
+                prevMouseX = e.touches[0].clientX;
+                prevMouseY = e.touches[0].clientY;
+            });
+
+            function render() {
+                requestAnimationFrame(render);
+                if (!isDragging) {
+                    masterpieceMesh.rotation.y += 0.004;
+                    masterpieceMesh.rotation.x += 0.001;
+                }
+                rendererM.render(sceneM, cameraM);
+            }
+            render();
+
+            window.addEventListener('resize', () => {
+                cameraM.aspect = container.clientWidth / container.clientHeight;
+                cameraM.updateProjectionMatrix();
+                rendererM.setSize(container.clientWidth, container.clientHeight);
+            });
+        }
+
+
+        function revealCraftsSpecs() {
+            const board = document.getElementById('craftsSpecsBoard');
+            board.classList.remove('hidden');
+            gsap.to(board, { duration: 0.5, y: 0, opacity: 1, ease: 'power3.out' });
+        }
+
+        function closeCraftsSpecs() {
+            const board = document.getElementById('craftsSpecsBoard');
+            gsap.to(board, { duration: 0.4, y: 15, opacity: 0, ease: 'power3.in', onComplete: () => {
+                board.classList.add('hidden');
+            }});
+        }
+
+
+        let activeQuoteIdx = 1;
+        const totalQuotes = 2;
+
+        function nextQuote() {
+            const currentQuote = document.getElementById(`quote-${activeQuoteIdx}`);
+            activeQuoteIdx = (activeQuoteIdx % totalQuotes) + 1;
+            const nextQuote = document.getElementById(`quote-${activeQuoteIdx}`);
+
+            gsap.to(currentQuote, { duration: 0.4, opacity: 0, x: -15, onComplete: () => {
+                currentQuote.style.display = 'none';
+                nextQuote.style.display = 'block';
+                gsap.fromTo(nextQuote, { opacity: 0, x: 15 }, { duration: 0.5, opacity: 1, x: 0 });
+            }});
+        }
+
+        function prevQuote() {
+            const currentQuote = document.getElementById(`quote-${activeQuoteIdx}`);
+            activeQuoteIdx = activeQuoteIdx - 1 < 1 ? totalQuotes : activeQuoteIdx - 1;
+            const nextQuote = document.getElementById(`quote-${activeQuoteIdx}`);
+
+            gsap.to(currentQuote, { duration: 0.4, opacity: 0, x: 15, onComplete: () => {
+                currentQuote.style.display = 'none';
+                nextQuote.style.display = 'block';
+                gsap.fromTo(nextQuote, { opacity: 0, x: -15 }, { duration: 0.5, opacity: 1, x: 0 });
+            }});
+        }
+
+
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Header floating blur effect transition when scrolling down
+        ScrollTrigger.create({
+            start: 'top -50',
+            onEnter: () => {
+                document.getElementById('mainHeader').classList.add('bg-obsidian/70', 'backdrop-blur-xl', 'py-4', 'border-b', 'border-gold/15');
+            },
+            onLeaveBack: () => {
+                document.getElementById('mainHeader').classList.remove('bg-obsidian/70', 'backdrop-blur-xl', 'py-4', 'border-b', 'border-gold/15');
+            }
+        });
+
+        // Entrance animation triggers for editorial section panels
+        gsap.from('#collections h2, #collections span', {
+            scrollTrigger: {
+                trigger: '#collections',
+                start: 'top 80%',
+                toggleActions: 'play none none none'
+            },
+            y: 40,
+            opacity: 0,
+            duration: 1,
+            stagger: 0.1,
+            ease: 'power3.out'
+        });
+
+
+        
+        // Navigation system helper to perform smooth luxury page slides
+        function smoothNavigate(e, targetSelector) {
+            e.preventDefault();
+            const targetEl = document.querySelector(targetSelector);
+            if (!targetEl) return;
+            
+            gsap.to(window, {
+                duration: 1.2,
+                scrollTo: { y: targetEl, autoKill: false },
+                ease: 'power4.inOut'
+            });
+        }
+
+        // Mobile Menu Interactivity
+        const mobileMenuTrigger = document.getElementById('mobileMenuTrigger');
+        const mobileMenuClose = document.getElementById('mobileMenuClose');
+        const mobileMenu = document.getElementById('mobileMenu');
+
+        mobileMenuTrigger.addEventListener('click', () => {
+            mobileMenu.classList.remove('hidden');
+            gsap.fromTo(mobileMenu, { opacity: 0 }, { duration: 0.4, opacity: 1 });
+        });
+
+        mobileMenuClose.addEventListener('click', closeMobileMenu);
+        function closeMobileMenu() {
+            gsap.to(mobileMenu, { duration: 0.4, opacity: 0, onComplete: () => {
+                mobileMenu.classList.add('hidden');
+            }});
+        }
+
+        // Safe client consultation form handler (without breaking user experience)
+        function handleAppointmentSubmit(event) {
+            event.preventDefault();
+            const successBox = document.getElementById('submitSuccessBox');
+            successBox.classList.remove('hidden');
+            gsap.fromTo(successBox, { opacity: 0 }, { duration: 0.5, opacity: 1 });
+        }
+
+        function resetAppointmentForm() {
+            const successBox = document.getElementById('submitSuccessBox');
+            document.getElementById('appointmentForm').reset();
+            gsap.to(successBox, { duration: 0.4, opacity: 0, onComplete: () => {
+                successBox.classList.add('hidden');
+            }});
+        }
+
+        // Private Registry Exclusive Membership Modal Actions
+        function openMembershipForm() {
+            const modal = document.getElementById('membershipModal');
+            modal.classList.remove('hidden');
+            gsap.fromTo(modal, { opacity: 0 }, { duration: 0.4, opacity: 1 });
+        }
+
+        function closeMembershipForm() {
+            const modal = document.getElementById('membershipModal');
+            gsap.to(modal, { duration: 0.4, opacity: 0, onComplete: () => {
+                modal.classList.add('hidden');
+                document.getElementById('membershipFeedback').classList.add('hidden');
+                document.getElementById('membershipEmail').value = '';
+            }});
+        }
+
+        function submitMembershipRegistry() {
+            const email = document.getElementById('membershipEmail').value;
+            const feedback = document.getElementById('membershipFeedback');
+            if(!email) return;
+
+            feedback.textContent = "VERIFYING CREDENTIALS...";
+            feedback.classList.remove('hidden');
+
+            setTimeout(() => {
+                feedback.textContent = "INVITATION REQUEST QUEUED FOR REVIEW.";
+                gsap.from(feedback, { duration: 0.3, y: 5, ease: 'power2.out' });
+            }, 1500);
+        }
+    </script>
+</body>
+</html>
+
+```
+
